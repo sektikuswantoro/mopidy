@@ -1,8 +1,8 @@
 FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
-LANG=C.UTF-8 \
-ENV PULSE_SERVER=unix:/run/user/1000/pulse/native
+    LANG=C.UTF-8 \
+    PULSE_SERVER=unix:/run/user/1000/pulse/native
 
 # Install Mopidy 3.x, audio-only GStreamer plugins, PulseAudio client
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -26,7 +26,7 @@ RUN rm -rf /usr/share/doc /usr/share/man /usr/share/locale \
            /usr/share/icons /usr/share/fonts /usr/share/pixmaps
 
 # Create mount points
-RUN mkdir -p /config /data /music /tmp/pulse
+RUN mkdir -p /config /data /music
 
 EXPOSE 6680 6600
 
