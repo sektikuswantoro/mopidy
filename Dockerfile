@@ -1,8 +1,8 @@
 FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    LANG=C.UTF-8 \
-    ENV PULSE_SERVER=unix:/run/user/1000/pulse/native
+LANG=C.UTF-8 \
+ENV PULSE_SERVER=unix:/run/user/1000/pulse/native
 
 # Install Mopidy 3.x, audio-only GStreamer plugins, PulseAudio client
 RUN apt-get update && apt-get install -y --no-install-recommends \
